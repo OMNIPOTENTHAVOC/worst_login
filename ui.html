@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultra Secure Login System</title>
+
+<style>
+
+body{
+ margin:0;
+ height:100vh;
+ overflow-x:scroll;
+ font-family: Comic Sans MS, Papyrus, Impact, cursive;
+
+ background: linear-gradient(270deg, red, yellow, lime, cyan, purple);
+ background-size: 1000% 1000%;
+ animation: gradientShift 10s infinite;
+
+ transform: rotate(1.5deg);
+ cursor: wait;
+}
+
+@keyframes gradientShift{
+ 0%{background-position:0% 50%;}
+ 50%{background-position:100% 50%;}
+ 100%{background-position:0% 50%;}
+}
+
+.container{
+ width:330px;
+ margin:200px auto;
+ padding:20px;
+ background:rgba(255,255,255,0.9);
+ border:6px dashed magenta;
+ z-index:10;
+ position:relative;
+}
+
+input{
+ width:100%;
+ padding:10px;
+ margin:10px 0;
+ font-size:18px;
+}
+
+button{
+ position:absolute;
+ padding:12px 20px;
+ background:yellow;
+ border:3px solid red;
+ font-size:16px;
+}
+
+marquee{
+ font-size:40px;
+ color:red;
+}
+
+.tooltip{
+ font-size:12px;
+ color:blue;
+}
+
+.progress-container{
+ margin-top:20px;
+}
+
+#mathRain{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+}
+
+</style>
+
+<script>
+
+let correctButtonIndex = Math.floor(Math.random()*10)
+
+function playSound(){
+ document.getElementById("sound").play()
+}
+
+function moveButton(btn){
+ btn.style.top=Math.random()*window.innerHeight+"px"
+ btn.style.left=Math.random()*window.innerWidth+"px"
+}
+
+function humanTest(){
+
+ const questions=[
+ "Name three emotions.",
+ "Describe the taste of water.",
+ "Explain why chairs exist.",
+ "What color is Tuesday?",
+ "If a sandwich could dream what would it dream about?"
+ ]
+
+ let q=questions[Math.floor(Math.random()*questions.length)]
+ let ans=prompt("Human Verification Test\n\n"+q)
+
+ if(ans===null || ans.length<5)
+ alert("Verification failed: response too robotic.")
+ else
+ alert("Verification failed: suspiciously human response.")
+}
+
+function fakeLogin(btnIndex){
+
+ playSound()
+
+ if(btnIndex!==correctButtonIndex){
+ alert("Wrong button.")
+ return
+ }
+
+ if(!confirm("Are you sure you want to login?")) return
+ if(!confirm("Are you REALLY sure?")) return
+ if(!confirm("Are you emotionally prepared?")) return
+ if(!confirm("Do you accept the consequences?")) return
+
+ startFakeProgress()
+}
+
+function startFakeProgress(){
+
+ alert("Uploading credentials to secure server...")
+
+ let progress=document.getElementById("progress")
+ let value=1
+
+ let interval=setInterval(()=>{
+  if(value<9){
+   value++
+   progress.value=value
+  }
+ },400)
+
+ setTimeout(()=>{
+  clearInterval(interval)
+  alert("Upload complete!")
+  alert("Error: Upload incomplete.")
+ },6000)
+}
+
+/* interactive tips + math challenges */
+
+function randomTip(){
+
+ const items=[
+
+ {type:"tip", text:"Tip: Drink water."},
+ {type:"tip", text:"Tip: Try turning it off and on again."},
+ {type:"tip", text:"Tip: The correct button might be the wrong one."},
+ {type:"tip", text:"Tip: Panic improves performance."},
+ {type:"tip", text:"Tip: The problem may be between keyboard and chair."},
+
+ {type:"math", q:"Solve: 2x² - 7x + 3 = 0 (larger root)", a:"3"},
+ {type:"math", q:"Solve: x² - 5x + 6 = 0 (larger root)", a:"3"},
+ {type:"math", q:"Derivative: d/dx(x³) at x=2", a:"12"},
+ {type:"math", q:"Derivative: d/dx(x²) at x=3", a:"6"},
+ {type:"math", q:"Integral: ∫2x dx from 0→2", a:"4"},
+ {type:"math", q:"Limit: lim(x→0) sin(x)/x", a:"1"},
+ {type:"math", q:"Vector magnitude |(3,4)|", a:"5"},
+ {type:"math", q:"det([1 2;3 4])", a:"-2"}
+
+ ]
+
+ let item=items[Math.floor(Math.random()*items.length)]
+
+ if(item.type==="tip"){
+ alert(item.text)
+ }
+ else{
+
+ let ans=prompt("Security Math Challenge\n\n"+item.q)
+
+ if(ans===item.a)
+ alert("Correct. Suspiciously correct.")
+ else
+ alert("Incorrect. Expected answer: potato.")
+
+ }
+
+}
+
+/* math rain background */
+
+function startMathRain(){
+
+ const canvas=document.getElementById("mathRain")
+ const ctx=canvas.getContext("2d")
+
+ canvas.width=window.innerWidth
+ canvas.height=window.innerHeight
+
+ const formulas=[
+ "x²+1","∫x dx","d/dx x³","sin(x)",
+ "cos(x)","x²-4x+4","lim x→0","π",
+ "e^x","∇f","Σn","det(A)","∂/∂x"
+ ]
+
+ const drops=[]
+ const columns=Math.floor(canvas.width/120)
+
+ for(let i=0;i<columns;i++) drops[i]=1
+
+ setInterval(()=>{
+
+  ctx.fillStyle="rgba(0,0,0,0.05)"
+  ctx.fillRect(0,0,canvas.width,canvas.height)
+
+  ctx.fillStyle="lime"
+  ctx.font="18px monospace"
+
+  for(let i=0;i<drops.length;i++){
+
+   const text=formulas[Math.floor(Math.random()*formulas.length)]
+   ctx.fillText(text,i*120,drops[i]*20)
+
+   if(drops[i]*20>canvas.height && Math.random()>0.95)
+    drops[i]=0
+
+   drops[i]++
+
+  }
+
+ },50)
+}
+
+window.onload=function(){
+
+ setTimeout(()=>alert("Welcome to the Secure Login System™"),800)
+ setTimeout(()=>alert("Unauthorized fun detected"),2500)
+
+ setInterval(()=>{
+  document.body.style.marginLeft=Math.random()*15+"px"
+ },120)
+
+ setInterval(randomTip,18000)
+
+ startMathRain()
+}
+
+</script>
+
+</head>
+
+<body onclick="playSound()">
+
+<canvas id="mathRain"></canvas>
+
+<audio id="sound" src="https://www.myinstants.com/media/sounds/windows-xp-error.mp3"></audio>
+
+<marquee>🔥 ULTRA SECURE MILITARY-GRADE LOGIN SYSTEM 🔥</marquee>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<label>Username</label>
+<input type="text" placeholder="Enter username">
+
+<label>Password</label>
+<input type="password" placeholder="Enter password">
+
+<div class="tooltip">
+Password requirements:
+<ul>
+<li>Minimum 12 characters</li>
+<li>Maximum 11 characters</li>
+<li>Uppercase</li>
+<li>Lowercase</li>
+<li>Number</li>
+<li>Emoji</li>
+<li>Must contain "potato"</li>
+</ul>
+</div>
+
+<select onchange="humanTest()">
+<option>Select your country</option>
+<option>India</option>
+<option>USA</option>
+<option>Narnia</option>
+<option>Atlantis</option>
+<option>Middle Earth</option>
+<option>Mordor</option>
+<option>Ohio</option>
+</select>
+
+<div class="progress-container">
+<progress id="progress" value="1" max="100"></progress>
+</div>
+
+</div>
+
+<button onmouseover="moveButton(this)" onclick="fakeLogin(0)">Submit</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(1)">Send</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(2)">Upload</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(3)">Confirm</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(4)">Continue</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(5)">Finalize</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(6)">Proceed</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(7)">Transmit</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(8)">Authenticate</button>
+<button onmouseover="moveButton(this)" onclick="fakeLogin(9)">Engage</button>
+
+</body>
+</html>
+```
